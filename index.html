@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Second Factor</title>
+<meta name="claude:search" content="A newspaper-style awareness website about multi-factor authentication (MFA), printed on crumpled, folded newsprint. It has a blackletter masthead, a gray section bar with volume and date, a big headline, a two-column article on why MFA matters and what breaches cost without it, a halftone illustration of an authenticator app with live demo codes, a list of trusted authenticator apps, and a QR code and button that open a video. Also called a cybersecurity awareness front page or 2FA explainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Libre+Franklin:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..600&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--desk:light-dark(#cecbc4,#121211)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--desk)}
+body{margin:0;background:var(--desk);overflow-x:clip;font:16.5px/1.55 'Newsreader',Georgia,'Times New Roman',serif}
+.sheet{color-scheme:light;--ink:#1d1d1c;--gray:#585753;--bar:#c6c4bd;--paper:#e4e2db;--rule:#8f8d87;color:var(--ink);text-shadow:0 0 .5px rgba(0,0,0,.3)}
+.sans{font-family:'Libre Franklin','Franklin Gothic Medium','Arial Narrow',Arial,sans-serif}
+.dbl{border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);height:7px}
+a{color:inherit}
+:focus-visible{outline:3px solid #000;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.desk{padding:clamp(14px,3.4vw,48px) clamp(14px,3.4vw,48px) clamp(24px,5vw,72px)}
+.stack{position:relative;max-width:1180px;margin:0 auto}
+.under{position:absolute;inset:0;background:url(paper.jpg) 340px 210px/1000px #e2e0d9;box-shadow:0 2px 12px rgba(0,0,0,.28)}
+.u1{transform:rotate(-1.1deg) translate(-10px,10px)}
+.u2{transform:rotate(.75deg) translate(10px,4px)}
+.sheet{position:relative;padding:clamp(16px,3.4vw,44px);background:linear-gradient(to bottom,transparent calc(50% - 34px),rgba(255,255,255,.5) calc(50% - 4px),transparent 50%),url(paper.jpg) 0 0/1000px var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.3),0 24px 56px rgba(0,0,0,.3),inset 0 0 80px rgba(0,0,0,.08)}
+.crumple{position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:multiply;opacity:.46;background:linear-gradient(to bottom,transparent calc(50% - 80px),rgba(0,0,0,.16) calc(50% - 1px),rgba(0,0,0,.55) 50%,rgba(0,0,0,.09) calc(50% + 3px),transparent calc(50% + 56px)),linear-gradient(to right,transparent calc(50% - 46px),rgba(0,0,0,.08) calc(50% - 1px),rgba(0,0,0,.22) 50%,transparent calc(50% + 34px)),url(shade.jpg) 0 0/1000px}
+@media(max-width:700px){.desk{padding:0}.under{display:none}.sheet{box-shadow:inset 0 0 50px rgba(0,0,0,.08);background-size:auto,720px}.crumple{background-size:auto,auto,720px}}
+</style>
+<div class="desk">
+<div class="stack">
+<div class="under u1" aria-hidden="true"></div>
+<div class="under u2" aria-hidden="true"></div>
+<div class="sheet">
+
+<style>
+.tease{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding-bottom:8px;font-size:14px;font-weight:600}
+.tease b{font-weight:800;font-size:17px}
+.top{display:grid;grid-template-columns:160px minmax(0,1fr) 160px;align-items:center;gap:16px;padding:12px 0 4px}
+.mast h1{font:400 clamp(44px,7.4vw,100px)/1 'UnifrakturMaguntia','Old English Text MT',serif;text-align:center;margin:.1em 0 0;text-shadow:0 0 .8px rgba(0,0,0,.45)}
+.ear{border:1px solid var(--ink);padding:8px 10px;font-size:13px;line-height:1.3;text-align:center}
+.ear b{display:block;font-weight:800;font-size:15px;margin-top:3px}
+.tag{text-align:center;font-weight:700;font-size:clamp(14px,1.5vw,17px);margin:4px 0 14px}
+.bar{display:flex;align-items:stretch;background:var(--bar);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.bar>b{display:flex;align-items:center;background:var(--ink);color:var(--paper);font:800 34px/1 'Barlow Condensed',sans-serif;padding:4px 13px;text-shadow:none}
+.bar>strong{display:flex;align-items:center;font:800 34px/1 'Barlow Condensed',sans-serif;padding:4px 14px 2px 12px;letter-spacing:.01em}
+.bar div{flex:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 14px;padding:6px 14px;font-size:14px;font-weight:600;border-left:1px solid var(--rule)}
+.bar i{font-style:normal;color:var(--gray)}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.ear{display:none}.bar div{justify-content:flex-start}.bar i{display:none}}
+</style>
+<header class="mast">
+  <p class="tease sans" style="margin:0"><span><b>Six trusted authenticator apps</b>, A1</span><span>Sunday, November 1, 2026 | Free | Scan to watch, A1</span></p>
+  <div class="dbl"></div>
+  <div class="top">
+    <div class="ear sans">Today's forecast<b>Heavy phishing, scattered password leaks</b></div>
+    <h1>The Second Factor</h1>
+    <div class="ear sans">Price<b>Two minutes of setup</b></div>
+  </div>
+  <p class="tag sans">Because one lock was never enough.</p>
+  <div class="bar sans">
+    <b>A</b><strong>NEWS</strong>
+    <div><span>Vol. 1, No. 1</span><i>★</i><span>Cybersecurity Awareness Edition</span><i>★</i><span>Sunday, November 1, 2026</span></div>
+  </div>
+</header>
+
+<style>
+.kick{font-size:13px;font-weight:800;text-transform:uppercase;margin:22px 0 6px;letter-spacing:.02em}
+.kick span{font-weight:600;color:var(--gray);margin-left:8px}
+.lead h2{font:800 clamp(40px,6.8vw,84px)/.98 'Newsreader',Georgia,serif;font-variation-settings:'opsz' 72;letter-spacing:-.02em;margin:0 0 .18em;text-wrap:balance}
+.deck{font:italic 400 clamp(18px,2.1vw,23px)/1.4 'Newsreader',Georgia,serif;color:var(--gray);max-width:62ch;margin:0 0 20px}
+</style>
+<section class="lead">
+  <p class="kick sans">Top story<span>Multi-factor authentication</span></p>
+  <h2>Your Password Alone Won't Save You</h2>
+  <p class="deck">Billions of stolen logins are circulating online. A second factor is the lock most attackers can't pick, and it takes about two minutes to switch on.</p>
+  <div class="dbl"></div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);padding:24px 0 28px}
+article{padding-right:32px}
+aside{border-left:1px solid var(--ink);padding-left:28px}
+.title{font:800 clamp(32px,3.7vw,46px)/1 'Barlow Condensed','Arial Narrow',sans-serif;margin:0 0 10px}
+.by{font-size:13px;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.by b{font-weight:800}
+.by span{color:var(--gray);display:block}
+.cols{columns:2 270px;column-gap:30px;column-rule:1px solid var(--rule)}
+.cols p{margin:0 0 .8em;text-align:justify;hyphens:auto}
+.cols h4{font:800 15.5px/1.25 'Libre Franklin',Arial,sans-serif;margin:1.1em 0 .3em;break-after:avoid}
+.first::first-letter{float:left;font:800 4.5em/.8 'Newsreader',Georgia,serif;font-variation-settings:'opsz' 72;margin:.06em .08em 0 0}
+.pull{break-inside:avoid;margin:.9em 0 1em;padding:10px 0 12px;border-top:4px solid var(--ink);border-bottom:1px solid var(--ink);font:italic 500 20px/1.3 'Newsreader',Georgia,serif;text-align:center}
+.pull span{display:block;font:800 54px/1 'Barlow Condensed',sans-serif;font-style:normal}
+.sq{list-style:none;margin:0 0 .8em;padding:0}
+.sq li{margin:0 0 .45em}
+.sq li::before{content:"■";font-size:.72em;margin-right:7px;position:relative;top:-1px}
+.cont{text-align:right;font-size:13px;font-weight:800;margin:6px 0 0}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}article{padding-right:0}aside{border-left:0;border-top:4px solid var(--ink);padding:20px 0 0;margin-top:16px}}
+</style>
+<main class="grid">
+  <article>
+    <h3 class="title">What MFA is, and what happens without it</h3>
+    <p class="by sans"><b>By The Second Factor staff</b><span>Security desk</span></p>
+    <div class="cols">
+      <p class="first">Every login used to ask a single question: do you know the password? In this new age of constant hacks, that question barely protects anything. Malware quietly copies saved passwords off infected computers, and this June researchers found one unprotected database holding about 24 billion stolen login records. If a criminal already has your password, the only thing left between them and your account is a second check.</p>
+      <p>That second check is multi-factor authentication, or MFA. It asks for two different kinds of proof: something you know, like a password, plus something you have, like your phone or a security key, or something you are, like your fingerprint or face. Steal one, and the door still won't open.</p>
+
+      <h4>The numbers are lopsided</h4>
+      <p>When Microsoft researchers studied a huge sample of business accounts, they found MFA cut the risk of an account being taken over by more than 99 percent. Even for accounts whose passwords had already leaked, protection held at about 98.6 percent.</p>
+
+      <h4>What going without costs</h4>
+      <p>In February 2024, criminals logged into a remote-access portal at Change Healthcare, a company that handles insurance claims for about half of all Americans, using a stolen username and password. The portal did not have MFA. Nine days later they set off ransomware. Data on about 192.7 million people was exposed, the largest healthcare breach in U.S. history, and pharmacies and clinics were disrupted for months.</p>
+
+      <blockquote class="pull"><span>192.7 million</span>people exposed through one login with no second factor</blockquote>
+
+      <p>It keeps happening. In 2024, a hacking group used passwords stolen by malware, some dating back to 2020, to get into Snowflake cloud accounts that lacked MFA; about 165 organizations were warned their data may have been exposed. In January 2026, a single attacker was reported to have breached about 50 companies the same way, through cloud-storage logins with no second factor.</p>
+
+      <h4>Not every second factor is equal</h4>
+      <p>A code by text message beats nothing, but SIM-swap scammers can hijack your phone number and receive it. An authenticator app is stronger: it creates a fresh code on your phone every 30 seconds. Passkeys and hardware security keys are strongest. CISA, the U.S. cyber defense agency, calls this phishing-resistant kind of MFA the “gold standard,” because it won't work on a fake login page.</p>
+
+      <h4>Two habits that keep it working</h4>
+      <p>Never read a code to someone who calls or texts asking for it; real companies don't ask. And if your phone asks you to approve a login you didn't start, tap Deny. It means someone has your password, so change it right away.</p>
+
+      <h4>Turn it on today</h4>
+      <ul class="sq">
+        <li><b>Email first.</b> It can reset every other password you have.</li>
+        <li><b>Then bank, school and social media.</b> Look for “two-step verification” or “2FA” in each account's security settings.</li>
+        <li><b>Save your backup codes</b> somewhere safe in case you lose your phone.</li>
+      </ul>
+      <p class="cont sans">MFA continued on video, A1</p>
+    </div>
+  </article>
+
+  <style>
+  figure{margin:0}
+  .plate{display:block;width:100%;height:auto;color:var(--ink)}
+  .credit{text-align:right;font-size:13px;font-weight:600;color:var(--gray);margin:5px 0 0;text-transform:uppercase}
+  figcaption{font-size:14px;line-height:1.42;margin-top:6px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+  figcaption i{display:block;color:var(--gray);margin-top:4px;font-size:13px}
+  .qh{display:inline-block;font:800 24px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;border-bottom:4px solid var(--ink);padding-bottom:3px;margin:18px 0 2px}
+  .apps ul{list-style:none;margin:0;padding:0}
+  .apps li{padding:9px 0;border-bottom:1px solid var(--rule);font-size:15.5px;line-height:1.4}
+  .apps li b{display:block;font:800 15px/1.3 'Libre Franklin',Arial,sans-serif}
+  .apps li b::before{content:"■";font-size:.75em;margin-right:7px;position:relative;top:-1px}
+  .note{font-size:14px;line-height:1.45;margin:14px 0 0;padding:12px 14px;border:1px solid var(--ink);border-top-width:4px}
+  </style>
+  <aside>
+    <figure>
+      <svg class="plate" viewBox="0 0 400 470" role="img" aria-labelledby="figt">
+        <title id="figt">Halftone illustration of a phone running an authenticator app with six-digit codes for email, bank, school and social accounts, in front of a padlock</title>
+        <defs>
+          <pattern id="dt" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3" cy="3" r="1.5" fill="currentColor"/></pattern>
+          <pattern id="dt2" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.2" fill="currentColor"/></pattern>
+          <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient>
+          <mask id="fm"><rect width="400" height="470" fill="url(#fg)"/></mask>
+        </defs>
+        <rect width="400" height="470" fill="#cfccc4"/>
+        <rect width="400" height="470" fill="url(#dt)" mask="url(#fm)" opacity=".6"/>
+        <path d="M262 180V128a64 64 0 0 1 128 0v52" fill="none" stroke="currentColor" stroke-width="28"/>
+        <path d="M262 180V128a64 64 0 0 1 128 0v52" fill="none" stroke="#cfccc4" stroke-width="21"/>
+        <path d="M262 180V128a64 64 0 0 1 128 0v52" fill="none" stroke="url(#dt2)" stroke-width="21" opacity=".75"/>
+        <rect x="232" y="176" width="188" height="160" rx="14" fill="#d8d5ce" stroke="currentColor" stroke-width="3"/>
+        <path d="M340 178h66a12 12 0 0 1 12 12v132a12 12 0 0 1-12 12h-66z" fill="url(#dt2)" opacity=".8"/>
+        <circle cx="352" cy="244" r="13" fill="currentColor"/>
+        <path d="M346 250h12l4 36h-20z" fill="currentColor"/>
+        <g transform="rotate(-7 180 260)">
+          <rect x="102" y="88" width="190" height="370" rx="30" fill="currentColor" opacity=".25"/>
+          <rect x="268" y="150" width="8" height="46" rx="2" fill="#1c1b19" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="78" y="138" width="8" height="32" rx="2" fill="#1c1b19" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="78" y="180" width="8" height="32" rx="2" fill="#1c1b19" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="82" y="70" width="190" height="370" rx="30" fill="#1c1b19" stroke="currentColor" stroke-width="2"/>
+          <path d="M88 116Q88 77 122 75" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>
+          <path d="M87 130V392" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>
+          <rect x="94" y="84" width="166" height="342" rx="20" fill="#efede7"/>
+          <rect x="94" y="84" width="166" height="342" rx="20" fill="url(#dt2)" opacity=".07"/>
+          <rect x="150" y="94" width="54" height="15" rx="7.5" fill="#1c1b19"/>
+          <g font-family="'Libre Franklin',system-ui,sans-serif" fill="#161514">
+            <text x="108" y="140" font-size="15" font-weight="800">Authenticator</text>
+            <line x1="108" y1="152" x2="246" y2="152" stroke="#161514" stroke-opacity=".2"/>
+            <text x="108" y="172" font-size="11.5" fill="#5e5b55">Email</text>
+            <text class="code" x="108" y="202" font-size="25" font-weight="700" letter-spacing="1">482 913</text>
+            <line x1="108" y1="216" x2="246" y2="216" stroke="#161514" stroke-opacity=".14"/>
+            <text x="108" y="234" font-size="11.5" fill="#5e5b55">Bank</text>
+            <text class="code" x="108" y="264" font-size="25" font-weight="700" letter-spacing="1">107 556</text>
+            <line x1="108" y1="278" x2="246" y2="278" stroke="#161514" stroke-opacity=".14"/>
+            <text x="108" y="296" font-size="11.5" fill="#5e5b55">School login</text>
+            <text class="code" x="108" y="326" font-size="25" font-weight="700" letter-spacing="1">930 248</text>
+            <line x1="108" y1="340" x2="246" y2="340" stroke="#161514" stroke-opacity=".14"/>
+            <text x="108" y="358" font-size="11.5" fill="#5e5b55">Social</text>
+            <text class="code" x="108" y="388" font-size="25" font-weight="700" letter-spacing="1">615 074</text>
+          </g>
+          <g fill="none" stroke-width="3">
+            <circle cx="236" cy="193" r="9" stroke="#161514" stroke-opacity=".14"/>
+            <circle cx="236" cy="255" r="9" stroke="#161514" stroke-opacity=".14"/>
+            <circle cx="236" cy="317" r="9" stroke="#161514" stroke-opacity=".14"/>
+            <circle cx="236" cy="379" r="9" stroke="#161514" stroke-opacity=".14"/>
+            <circle class="ring" cx="236" cy="193" r="9" stroke="#2b2a28" stroke-dasharray="56.55" transform="rotate(-90 236 193)"/>
+            <circle class="ring" cx="236" cy="255" r="9" stroke="#2b2a28" stroke-dasharray="56.55" transform="rotate(-90 236 255)"/>
+            <circle class="ring" cx="236" cy="317" r="9" stroke="#2b2a28" stroke-dasharray="56.55" transform="rotate(-90 236 317)"/>
+            <circle class="ring" cx="236" cy="379" r="9" stroke="#2b2a28" stroke-dasharray="56.55" transform="rotate(-90 236 379)"/>
+          </g>
+          <rect x="147" y="410" width="60" height="4" rx="2" fill="#161514" opacity=".3"/>
+        </g>
+      </svg>
+      <p class="credit sans">Illustration: The Second Factor</p>
+      <figcaption class="sans"><b>Fig. 1</b> An authenticator app shows a new six-digit code for each account every 30 seconds, so a stolen password on its own gets a thief nowhere.<i>The codes are random demo numbers that refresh live.</i></figcaption>
+    </figure>
+
+    <section class="apps">
+      <h3 class="qh">Quick hits: trusted apps</h3>
+      <ul>
+        <li><b>Google Authenticator</b>Simple and free, with optional backup to your Google account.</li>
+        <li><b>Microsoft Authenticator</b>One-tap approvals; the natural pick for Microsoft work and school accounts.</li>
+        <li><b>Duo Mobile</b>Common at universities and workplaces, with push approvals and codes.</li>
+        <li><b>2FAS</b>Free and open source, and no account needed.</li>
+        <li><b>Ente Auth</b>Open source, with end-to-end encrypted backup across devices.</li>
+        <li><b>Apple Passwords</b>Codes built into iPhone, iPad and Mac, no extra app.</li>
+      </ul>
+      <p class="note sans"><b>Strongest of all:</b> a passkey or a hardware security key. Download apps only from the App Store or Google Play, and check the developer's name first.</p>
+    </section>
+  </aside>
+</main>
+
+<style>
+.promo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px 26px;padding:18px 0 16px;border-bottom:1px solid var(--ink)}
+.qr{display:block;width:118px;height:118px;padding:8px;background:#f4f3ef;border:1px solid var(--ink)}
+.promo h3{font:800 clamp(28px,3.2vw,40px)/1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0 0 6px}
+.promo p{margin:0;max-width:52ch}
+.promo p b{font-family:'Libre Franklin',Arial,sans-serif;font-size:14px;font-weight:800;display:block;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:54px;padding:10px 22px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:800 26px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;text-decoration:none;text-shadow:none;transition:background .2s,color .2s;justify-self:end}
+.btn svg{flex:none;transition:transform .2s}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn:hover svg{transform:translateX(5px)}
+.src{font-size:13px;line-height:1.55;color:var(--gray);margin:16px 0 6px}
+.src a{color:var(--gray)}
+.fine{font-size:13px;color:var(--gray);margin:0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px}
+@media(max-width:700px){.promo{grid-template-columns:auto minmax(0,1fr)}.btn{grid-column:1/-1;justify-self:stretch;justify-content:center}}
+</style>
+<footer>
+  <div class="dbl"></div>
+  <div class="promo">
+    <svg class="qr" viewBox="0 0 33 33" role="img" aria-label="QR code that opens the MFA video on YouTube" shape-rendering="crispEdges"><path d="M0 0h7v1h-7zM11 0h2v1h-2zM14 0h1v1h-1zM18 0h1v1h-1zM21 0h2v1h-2zM24 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h7v1h-7zM16 1h2v1h-2zM22 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM12 2h2v1h-2zM16 2h3v1h-3zM21 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h3v1h-3zM15 3h1v1h-1zM19 3h1v1h-1zM21 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM11 4h3v1h-3zM15 4h1v1h-1zM17 4h2v1h-2zM22 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM20 5h3v1h-3zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h5v1h-5zM14 7h1v1h-1zM23 7h1v1h-1zM0 8h1v1h-1zM6 8h1v1h-1zM8 8h2v1h-2zM12 8h6v1h-6zM22 8h1v1h-1zM25 8h2v1h-2zM29 8h3v1h-3zM0 9h2v1h-2zM4 9h2v1h-2zM8 9h1v1h-1zM11 9h2v1h-2zM15 9h2v1h-2zM19 9h1v1h-1zM21 9h3v1h-3zM28 9h3v1h-3zM32 9h1v1h-1zM1 10h4v1h-4zM6 10h2v1h-2zM9 10h1v1h-1zM11 10h1v1h-1zM15 10h2v1h-2zM18 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h2v1h-2zM0 11h6v1h-6zM7 11h4v1h-4zM14 11h3v1h-3zM26 11h7v1h-7zM0 12h1v1h-1zM3 12h1v1h-1zM6 12h3v1h-3zM10 12h2v1h-2zM13 12h6v1h-6zM20 12h2v1h-2zM23 12h1v1h-1zM26 12h1v1h-1zM31 12h2v1h-2zM1 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM10 13h2v1h-2zM14 13h1v1h-1zM16 13h1v1h-1zM20 13h1v1h-1zM22 13h3v1h-3zM27 13h1v1h-1zM31 13h2v1h-2zM1 14h1v1h-1zM6 14h1v1h-1zM9 14h2v1h-2zM12 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM24 14h4v1h-4zM30 14h2v1h-2zM0 15h4v1h-4zM5 15h1v1h-1zM7 15h1v1h-1zM15 15h1v1h-1zM18 15h2v1h-2zM22 15h2v1h-2zM25 15h1v1h-1zM27 15h4v1h-4zM32 15h1v1h-1zM2 16h2v1h-2zM5 16h2v1h-2zM8 16h5v1h-5zM16 16h1v1h-1zM19 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM27 16h2v1h-2zM30 16h1v1h-1zM32 16h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM10 17h2v1h-2zM15 17h3v1h-3zM20 17h2v1h-2zM23 17h1v1h-1zM25 17h2v1h-2zM29 17h4v1h-4zM3 18h1v1h-1zM5 18h2v1h-2zM8 18h2v1h-2zM11 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM19 18h1v1h-1zM23 18h1v1h-1zM26 18h2v1h-2zM29 18h4v1h-4zM3 19h1v1h-1zM5 19h1v1h-1zM8 19h4v1h-4zM13 19h1v1h-1zM16 19h3v1h-3zM20 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM28 19h4v1h-4zM1 20h2v1h-2zM4 20h1v1h-1zM6 20h2v1h-2zM11 20h3v1h-3zM15 20h2v1h-2zM20 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM31 20h2v1h-2zM0 21h6v1h-6zM14 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM27 21h2v1h-2zM30 21h1v1h-1zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h7v1h-7zM14 22h3v1h-3zM18 22h1v1h-1zM20 22h3v1h-3zM26 22h1v1h-1zM29 22h3v1h-3zM0 23h1v1h-1zM3 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM18 23h1v1h-1zM22 23h2v1h-2zM25 23h1v1h-1zM27 23h2v1h-2zM30 23h1v1h-1zM0 24h2v1h-2zM4 24h4v1h-4zM12 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM19 24h2v1h-2zM22 24h8v1h-8zM31 24h2v1h-2zM8 25h1v1h-1zM10 25h1v1h-1zM13 25h3v1h-3zM18 25h1v1h-1zM20 25h1v1h-1zM23 25h2v1h-2zM28 25h1v1h-1zM30 25h3v1h-3zM0 26h7v1h-7zM11 26h2v1h-2zM15 26h2v1h-2zM18 26h1v1h-1zM21 26h1v1h-1zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h2v1h-2zM12 27h1v1h-1zM16 27h1v1h-1zM23 27h2v1h-2zM28 27h4v1h-4zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM9 28h1v1h-1zM12 28h4v1h-4zM18 28h2v1h-2zM21 28h1v1h-1zM24 28h6v1h-6zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM9 29h1v1h-1zM11 29h2v1h-2zM14 29h1v1h-1zM16 29h2v1h-2zM20 29h2v1h-2zM23 29h1v1h-1zM25 29h1v1h-1zM27 29h3v1h-3zM31 29h2v1h-2zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM9 30h1v1h-1zM12 30h1v1h-1zM16 30h1v1h-1zM18 30h1v1h-1zM20 30h1v1h-1zM25 30h1v1h-1zM27 30h2v1h-2zM30 30h3v1h-3zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h2v1h-2zM12 31h1v1h-1zM14 31h3v1h-3zM18 31h3v1h-3zM22 31h7v1h-7zM30 31h1v1h-1zM0 32h7v1h-7zM8 32h1v1h-1zM10 32h2v1h-2zM14 32h1v1h-1zM16 32h1v1h-1zM19 32h1v1h-1zM22 32h3v1h-3zM27 32h1v1h-1zM31 32h1v1h-1z" fill="#111"/></svg>
+    <div>
+      <h3>The story continues on video</h3>
+      <p>Point your phone's camera at the code, or tap the button, to see MFA in action.<b>Watch it, then turn it on for your email today.</b></p>
+    </div>
+    <a class="btn" href="https://youtu.be/lEHhivPJQ5w?is=3HA--DzElWV7Dz_1" target="_blank" rel="noopener">Watch the video
+      <svg width="58" height="22" viewBox="0 0 58 22" aria-hidden="true"><path d="M2 8H46M2 14H46M40 2l15 9-15 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+  <p class="src sans">Sources:
+    <a href="https://www.microsoft.com/research/publication/how-effective-is-multifactor-authentication-at-deterring-cyberattacks/">Microsoft Research, MFA effectiveness study (2023)</a> ·
+    <a href="https://techcrunch.com/2024/04/30/uhg-change-healthcare-ransomware-compromised-credentials-mfa/">TechCrunch on UnitedHealth's testimony (2024)</a> ·
+    <a href="https://www.techtarget.com/healthtechsecurity/news/366628716/Change-Healthcare-data-breach-victim-count-rises-to-193-million">TechTarget, Change Healthcare final count (2025)</a> ·
+    <a href="https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion">Mandiant on the Snowflake attacks (2024)</a> ·
+    <a href="https://cybernews.com/security/fifty-firms-breached-using-stolen-cloud-storage-passwords/">Cybernews, 50 firms breached (2026)</a> ·
+    <a href="https://www.malwarebytes.com/blog/news/2026/06/24-billion-stolen-records-found-in-giant-data-dump-check-if-youre-affected">Malwarebytes on the 24 billion record leak (2026)</a> ·
+    <a href="https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf">CISA, phishing-resistant MFA fact sheet</a>
+  </p>
+  <p class="fine sans"><span>The Second Factor · A Cybersecurity Awareness campaign</span><span>A1</span></p>
+</footer>
+
+<div class="crumple" aria-hidden="true"></div>
+</div>
+</div>
+</div>
+
+<script>
+{
+  const codes = [...document.querySelectorAll('.code')];
+  const rings = [...document.querySelectorAll('.ring')];
+  const C = 2 * Math.PI * 9;
+  let win = -1;
+  const six = () => {
+    const s = String(Math.floor(Math.random() * 1e6)).padStart(6, '0');
+    return s.slice(0, 3) + ' ' + s.slice(3);
+  };
+  const tick = () => {
+    const t = Date.now() / 1000;
+    const w = Math.floor(t / 30);
+    const left = 30 - (t % 30);
+    if (w !== win) { win = w; codes.forEach(c => { c.textContent = six(); }); }
+    rings.forEach(r => r.setAttribute('stroke-dashoffset', (C * (1 - left / 30)).toFixed(2)));
+  };
+  tick();
+  const timer = setInterval(tick, 1000);
+}
+</script>
+</body>
+</html>
