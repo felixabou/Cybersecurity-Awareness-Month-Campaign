@@ -44,6 +44,6 @@ To put it online for free, turn on GitHub Pages for this repo (Settings → Page
 ## Credits
 
 - **Aboubakar Felix Amadou:** main idea, wireframes, and the YouTube video link
-- **Claude (Anthropic):** built the website from those wireframes, including the code, article text and research, and the wrinkled-newsprint textures
+- **Claude (Anthropic): assisted with the code building, and the wrinkled-newsprint textures
 
-Made for a Cybersecurity Awareness Month assignment.
+Made for CIT45100 Cybersecurity Awareness Month assignment.
