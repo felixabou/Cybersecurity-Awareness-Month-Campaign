@@ -10,6 +10,12 @@
 - A "Quick hits" list of trusted authenticator apps
 - A QR code and a button that open the companion video on YouTube
 
+## Original wireframe
+
+The hand-drawn wireframe the site was built from: masthead, a Vol. / site name / date line, the headline, the article on the left, a picture of trusted MFA apps with its caption on the right, and an arrow at the bottom that links to the video.
+
+<img src="docs/wireframe.jpg" alt="Hand-drawn wireframe on lined paper showing Header 1, a Vol 1 / Site Name / Date line, Header 2, a title and body paragraph about MFA on the left, a box for a picture of trusted MFA apps with picture info on the right, and an arrow at the bottom" width="480">
+
 ## Files
 
 | File | What it is |
@@ -17,6 +23,7 @@
 | `index.html` | The whole site: markup, styles and script in one file |
 | `paper.jpg` | Tileable wrinkled-newsprint texture used as the page background |
 | `shade.jpg` | Matching shadow map laid over the page so text and images follow the creases |
+| `docs/wireframe.jpg` | Photo of the original hand-drawn wireframe |
 
 ## View it
 
