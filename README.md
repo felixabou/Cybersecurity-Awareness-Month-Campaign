@@ -34,4 +34,9 @@ To put it online for free, turn on GitHub Pages for this repo (Settings → Page
 - Malwarebytes, 24 billion stolen records exposed online (2026)
 - CISA, *Implementing Phishing-Resistant MFA* fact sheet
 
+## Credits
+
+- **Aboubakar Felix Amadou:** main idea, wireframes, and the YouTube video link
+- **Claude (Anthropic):** built the website from those wireframes, including the code, article text and research, and the wrinkled-newsprint textures
+
 Made for a Cybersecurity Awareness Month assignment.
